@@ -1,0 +1,84 @@
+/* Styles pour factures - Invoice Display & Printing */
+:root{
+  --accent: #007bff;
+  --text: #333;
+  --muted: #666;
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body { font-family: var(--font); color: var(--text); background-color: #f8f9fa; margin: 0; padding: 0; }
+
+.invoice-wrap {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.atelier { flex: 1; }
+.atelier h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--accent); }
+.atelier .muted { font-size: 0.85rem; color: var(--muted); margin: 2px 0; }
+
+.doc-title { text-align: center; margin: 6px 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: 1px; }
+
+.client { margin: 12px 0; padding: 8px; background: #f9f9f9; border-left: 3px solid var(--accent); }
+.client > div:first-child { font-weight: 600; margin-bottom: 4px; }
+.client-vehicle { font-size: 0.9rem; margin-top: 6px; color: var(--muted); }
+.client-vehicle div { margin: 2px 0; }
+
+.lines { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.lines th { background: var(--accent); color: white; padding: 8px; text-align: left; font-weight: 600; }
+.lines td { padding: 8px; border-bottom: 1px solid #eee; }
+.lines td.no { text-align: center; font-weight: 600; width: 40px; }
+.lines td.r { text-align: right; }
+.lines tr:nth-child(even) { background: #f9f9f9; }
+
+.summary-table { margin-top: 16px; }
+.in-words-box { background: #fbfbff; border: 1px solid #eef2ff; padding: 8px; border-radius: 6px; }
+.in-words-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.in-words-value { font-size: 0.95rem; color: var(--text); }
+
+.payment-method { margin-top: 12px; padding: 8px; background: #f0f8ff; border-left: 3px solid var(--accent); font-size: 0.95rem; }
+
+.actions { margin-top: 20px; display: flex; gap: 10px; }
+.actions button, .actions a { padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.actions a { display: inline-block; }
+
+@media print {
+  .invoice-wrap { padding: 10px; max-width: 210mm; box-shadow: none; border: none; }
+  .actions { display: none; }
+  @page { margin: 6mm; }
+}
+  .in-words-box{padding:6px}
+  .totals-box{padding:6px;width:220px}
+  .inv-header{margin-bottom:6px}
+}
+
+/* Title styling */
+.doc-title{ text-align:center; margin:6px 0 8px; font-size:1.05rem; font-weight:700; letter-spacing:1px }
+
+/* Force minimal page margins for PDF printouts */
+@page { margin: 6mm; }
+@media print{
+  html, body { margin: 0; padding: 0; }
+  /* remove extra top spacing in the invoice container */
+  .invoice-wrap { margin-top: 0 !important; padding-top: 6px !important; }
+}
+
+@media print{
+  body{background:#fff}
+  .watermark{color:rgba(0,0,0,0.08)}
+  .container, .actions, form{display:none}
+  .invoice-wrap{box-shadow:none}
+}

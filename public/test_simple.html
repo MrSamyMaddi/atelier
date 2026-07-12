@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Test JS</title></head><body>
+<h1>Test rapide JS</h1>
+<input type="text" id="client-search" placeholder="Tapez ici">
+<div id="client-search-results"></div>
+<div id="debug"></div>
+
+<script>
+const BASE_URL = '/atelier/public/';
+console.log('BASE_URL défini:', BASE_URL);
+
+const clientSearchInput = document.getElementById('client-search');
+const clientSearchResults = document.getElementById('client-search-results');
+const debugDiv = document.getElementById('debug');
+
+debugDiv.innerHTML = 'Script chargé!';
+
+if (clientSearchInput) {
+  debugDiv.innerHTML += '<br>Input trouvé!';
+  
+  clientSearchInput.addEventListener('input', function() {
+    const query = this.value.trim();
+    debugDiv.innerHTML = `Event déclenché! Query: ${query}`;
+    
+    if (query.length < 2) {
+      clientSearchResults.style.display = 'none';
+      return;
+    }
+    
+    const url = `${BASE_URL}ajax_search_clients.php?q=${encodeURIComponent(query)}`;
+    debugDiv.innerHTML = `Fetching: ${url}`;
+    
+    fetch(url)
+      .then(r => {
+        debugDiv.innerHTML += '<br>Response reçue!';
+        return r.json();
+      })
+      .then(clients => {
+        debugDiv.innerHTML += `<br>Clients: ${JSON.stringify(clients)}`;
+        if (clients.length > 0) {
+          clientSearchResults.innerHTML = clients.map(c => 
+            `<div style="border:1px solid #ccc; padding:5px; margin:5px;">
+              ${c.name} - ${c.phone}
+            </div>`
+          ).join('');
+          clientSearchResults.style.display = 'block';
+        }
+      })
+      .catch(error => {
+        debugDiv.innerHTML += `<br>ERREUR: ${error.message}`;
+      });
+  });
+} else {
+  debugDiv.innerHTML += '<br>Input NON trouvé!';
+}
+</script>
+</body></html>
